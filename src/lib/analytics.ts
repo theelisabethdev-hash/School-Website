@@ -1,19 +1,17 @@
+import { sendGAEvent } from "@next/third-parties/google";
+
 export type LeadForm = "registration" | "form_upload" | "contact";
 
-export type AnalyticsEvent =
-  | { name: "generate_lead"; params: { form: LeadForm } }
-  // link_target: the phone number, or an email's local part (before the @).
-  // Not named `value`: GA4 reserves that for an event's monetary value.
-  | { name: "contact_click"; params: { method: "phone" | "email"; link_target: string } };
+type EventName = "generate_lead" | "contact_click";
 
-declare global {
-  interface Window {
-    gtag?: (command: "event", name: string, params: object) => void;
-  }
+function sendEvent(name: EventName, params: Record<string, string>): void {
+  sendGAEvent("event", name, params);
 }
 
-export function track({ name, params }: AnalyticsEvent): void {
-  // Missing when GA is off, the script is blocked, or on the server.
-  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
-  window.gtag("event", name, params);
+export function trackLead(form: LeadForm): void {
+  sendEvent("generate_lead", { form });
+}
+
+export function trackContactClick(method: "phone" | "email"): void {
+  sendEvent("contact_click", { method });
 }
