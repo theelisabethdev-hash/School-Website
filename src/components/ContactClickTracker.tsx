@@ -14,8 +14,8 @@ export default function ContactClickTracker() {
       const method = href.startsWith("tel:") ? "phone" : "email";
       const target = href.slice(href.indexOf(":") + 1).split("?")[0];
       // Never send a full email address: Google redacts it and it is personal data.
-      const value = method === "email" ? target.split("@")[0] : target;
-      track({ name: "contact_click", params: { method, value } });
+      const link_target = method === "email" ? target.split("@")[0] : target;
+      track({ name: "contact_click", params: { method, link_target } });
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);

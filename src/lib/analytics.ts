@@ -2,8 +2,9 @@ export type LeadForm = "registration" | "form_upload" | "contact";
 
 export type AnalyticsEvent =
   | { name: "generate_lead"; params: { form: LeadForm } }
-  // value: the phone number, or an email's local part (before the @).
-  | { name: "contact_click"; params: { method: "phone" | "email"; value: string } };
+  // link_target: the phone number, or an email's local part (before the @).
+  // Not named `value`: GA4 reserves that for an event's monetary value.
+  | { name: "contact_click"; params: { method: "phone" | "email"; link_target: string } };
 
 declare global {
   interface Window {
