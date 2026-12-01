@@ -689,6 +689,10 @@
   white-space: nowrap;
 }
 
+.root .feePay {
+  margin: 0 0 18px;
+}
+
 .fee + .actions {
   margin-top: 16px;
   padding-top: 0;
