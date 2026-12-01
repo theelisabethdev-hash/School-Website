@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/analytics";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "/api";
 
@@ -19,6 +20,7 @@ export default function FormSubmissionForm() {
         body: new FormData(form),
       });
       if (!res.ok) throw new Error("Request failed");
+      track({ name: "generate_lead", params: { form: "form_upload" } });
       setStatus("sent");
       form.reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
