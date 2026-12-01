@@ -1263,6 +1263,10 @@ export default function RegistrationForm() {
                 </p>
               </div>
 
+              <p className={s.fee}>
+                Registration form fee <strong>₹25</strong>
+              </p>
+
               <div className={s.actions}>
                 <button
                   type="button"
