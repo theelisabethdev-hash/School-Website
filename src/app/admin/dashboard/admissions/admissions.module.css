@@ -81,6 +81,17 @@
   text-decoration: none;
 }
 
+.btnDanger {
+  border-color: #c0392b;
+  color: #b42318;
+}
+
+.btn.btnDanger:hover {
+  background: #fdecea;
+  border-color: #b42318;
+  color: #912018;
+}
+
 .btn:disabled {
   color: var(--muted);
   border-color: var(--rule);
@@ -627,6 +638,11 @@
 
 .sectionBody {
   padding: 14px 24px;
+}
+
+.deleteRow {
+  margin-top: 4px;
+  border-top: 1px solid var(--rule);
 }
 
 .dl {

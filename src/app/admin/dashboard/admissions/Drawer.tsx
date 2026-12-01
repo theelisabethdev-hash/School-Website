@@ -17,6 +17,8 @@ type Props = {
   /** Replaces the browser print of the drawer, e.g. with the filled offline form. */
   onPrint?: () => void;
   printing?: boolean;
+  onDelete?: () => void;
+  deleting?: boolean;
   children: ReactNode;
 };
 
@@ -25,7 +27,7 @@ const FOCUSABLE = 'a[href], button:not(:disabled), input, select, textarea, [tab
 const typing = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 
-export function Drawer({ heading, name, meta, position, onPrev, onNext, onClose, onPrint, printing, children }: Props) {
+export function Drawer({ heading, name, meta, position, onPrev, onNext, onClose, onPrint, printing, onDelete, deleting, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const handlers = useRef({ onPrev, onNext, onClose });
@@ -98,7 +100,16 @@ export function Drawer({ heading, name, meta, position, onPrev, onNext, onClose,
             </button>
           </div>
         </div>
-        <div className={s.body}>{children}</div>
+        <div className={s.body}>
+          {children}
+          {onDelete && (
+            <div className={`${s.sectionBody} ${s.deleteRow} ${s.noPrint}`}>
+              <button type="button" className={`${s.btn} ${s.btnDanger}`} onClick={onDelete} disabled={deleting}>
+                <i className={`fa ${deleting ? "fa-spinner fa-spin" : "fa-trash"}`} aria-hidden="true" /> {deleting ? "Deleting…" : "Delete registration"}
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </>,
     document.body,

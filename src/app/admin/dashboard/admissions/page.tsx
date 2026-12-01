@@ -68,13 +68,16 @@ function useAdmissions() {
     setState({ status: "loading" });
     fetchInto();
   }, [fetchInto]);
-  return [state, reload] as const;
+  const removeRegistration = useCallback((id: string) => {
+    setState((prev) => (prev.status === "ready" ? { ...prev, registrations: prev.registrations.filter((r) => r.id !== id) } : prev));
+  }, []);
+  return [state, reload, removeRegistration] as const;
 }
 
 function AdmissionsPage() {
   const pathname = usePathname();
   const params = useSearchParams();
-  const [state, reload] = useAdmissions();
+  const [state, reload, removeRegistration] = useAdmissions();
 
   const tab: Tab = params.get("tab") === "uploads" ? "uploads" : "online";
   const urlQuery = params.get("q") ?? "";
@@ -182,6 +185,25 @@ function AdmissionsPage() {
       alert("Couldn't prepare the form. Please try again.");
     } finally {
       setPrintingId(null);
+    }
+  };
+
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const deleteRegistration = async (r: Registration) => {
+    const label = [r.stud_id, r.student_name && `(${r.student_name})`].filter(Boolean).join(" ") || "this registration";
+    if (!confirm(`Delete registration ${label}? This cannot be undone.`)) return;
+    setDeletingId(r.id);
+    try {
+      const token = await auth.currentUser?.getIdToken();
+      const res = await fetch(`${API_BASE}/admin/registrations/${r.id}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) throw new Error(`Delete returned ${res.status}`);
+      removeRegistration(r.id);
+      if (new URLSearchParams(window.location.search).get("open") === r.id) update({ open: null });
+    } catch (err) {
+      console.error("Delete registration error:", err);
+      alert("Couldn't delete the registration. Please try again.");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -311,6 +333,8 @@ function AdmissionsPage() {
           {...drawerCommon}
           onPrint={() => printApplication(openReg)}
           printing={printingId === openReg.id}
+          onDelete={() => deleteRegistration(openReg)}
+          deleting={deletingId === openReg.id}
           heading={openReg.stud_id || "No form number"} name={openReg.student_name} meta={`${classLabel(openReg.reg_class)}, ${openReg.academic}`}>
           <RegistrationDetails r={openReg} />
         </Drawer>

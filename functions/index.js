@@ -807,6 +807,17 @@ app.get('/admin/registrations', authMiddleware, async (req, res) => {
   }
 });
 
+// Admin: Delete a Registration
+app.delete('/admin/registrations/:id', authMiddleware, async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.collection('registrations').doc(id).delete();
+    return res.json({ success: true, message: 'Registration deleted successfully' });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
 // Admin: Get All Contact Messages
 app.get('/admin/contacts', async (req, res) => {
   try {
