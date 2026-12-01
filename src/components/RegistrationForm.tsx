@@ -474,7 +474,7 @@ export default function RegistrationForm() {
               form.
             </li>
             <li>
-              <b>DO NOT</b>press ENTER KEY to move from one field to another. Use
+              <b>DO NOT</b>{" "}press ENTER KEY to move from one field to another. Use
               &ldquo;TAB KEY&rdquo; or mouse control.
             </li>
             <li>

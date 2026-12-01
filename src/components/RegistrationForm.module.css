@@ -89,11 +89,6 @@
   border-radius: 1px;
 }
 
-/* The source text has no space between "DO NOT" and "press". */
-.root .rules li:nth-child(2) b {
-  margin-right: 0.3em;
-}
-
 .root .registered {
   display: inline-flex;
   align-items: center;
@@ -345,7 +340,8 @@
   box-shadow: 0 0 0 4px var(--ink-soft);
 }
 
-.root .control:read-only,
+/* Scoped to inputs: every <select> matches :read-only and would look locked. */
+.root input.control:read-only,
 .root .control:disabled {
   background-color: var(--wash);
   border-color: var(--rule-soft);
@@ -876,7 +872,9 @@
   }
 
   .stepLine {
-    margin: 0 8px;
+    flex-basis: 8px;
+    min-width: 8px;
+    margin: 0 6px;
   }
 
   .root .btn {
