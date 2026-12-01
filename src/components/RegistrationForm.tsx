@@ -1218,7 +1218,7 @@ export default function RegistrationForm() {
           <SectionBox title="Undertaking">
             <div className={s.body}>
               <p className={s.statement}>
-                <span className={s.word}>I</span>
+                <span className={s.word}>I</span>{" "}
                 <input
                   ref={guardianNameRef}
                   name="guardian_name"
@@ -1238,8 +1238,8 @@ export default function RegistrationForm() {
                     value="Mother"
                     onChange={() => guardianAutoFill("Mother")}
                   />
-                </span>
-                <span className={s.word}>of</span>
+                </span>{" "}
+                <span className={s.word}>of</span>{" "}
                 <input
                   ref={studentNameUnderRef}
                   name="student_name_under"
@@ -1247,7 +1247,7 @@ export default function RegistrationForm() {
                   type="text"
                   placeholder="Student Name"
                   className={`${s.control} ${s.inlineInput}`}
-                />
+                />{" "}
                 <span className={`${s.word} ${s.wordText}`}>
                   hereby declare that the information given by me is
                   correct. Admission of child may be cancelled if any
