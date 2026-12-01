@@ -1263,6 +1263,10 @@ export default function RegistrationForm() {
                 </p>
               </div>
 
+              <p className={s.fee}>
+                Registration form fee <strong>₹25</strong>
+              </p>
+
               <div className={s.actions}>
                 <button
                   type="button"
@@ -1295,6 +1299,10 @@ export default function RegistrationForm() {
         <div id="reg-block2" style={{ display: page === "payment" ? "block" : "none" }}>
           <SectionBox title="QR Code Payment Section:">
             <div className={s.body}>
+              <p className={`${s.fee} ${s.feePay}`}>
+                Amount to pay <strong>₹25</strong>
+              </p>
+
               <p className={s.payLead}>
                 Scan the QR code below and fill in all the payment details:
               </p>
