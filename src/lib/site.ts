@@ -28,7 +28,7 @@ export const site = {
     "https://m.facebook.com/TheElisabethGaubaSchool",
     "https://www.instagram.com/theelisabethgaubaschool/",
   ],
-  // Retired UA property replaced by a GA4 id. Set the real id at cutover.
+  // GA4 measurement id. Set in .env.production; empty (GA off) in dev.
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "",
 } as const;
 
