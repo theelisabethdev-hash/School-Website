@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { API_BASE } from "@/lib/api";
+import { trackPaymentStep, trackRegistrationSubmit } from "@/lib/analytics";
 
 import s from "./RegistrationForm.module.css";
 
@@ -435,6 +436,7 @@ export default function RegistrationForm() {
       if (!res.ok) throw new Error("Request failed");
       const json = await res.json();
       setStudId(json.stud_id || "");
+      trackRegistrationSubmit();
       setStatus("sent");
       form.reset();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1277,6 +1279,7 @@ export default function RegistrationForm() {
                       invalid.reportValidity();
                       return;
                     }
+                    trackPaymentStep();
                     setPage("payment");
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}

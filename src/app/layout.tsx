@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OwlInit from "@/components/OwlInit";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { site } from "@/lib/site";
 import { organizationJsonLd } from "@/lib/seo";
 
@@ -81,20 +82,7 @@ export default function RootLayout({
         </Script>
 
         {/* GA4 — only loads when a real measurement id is configured */}
-        {site.ga4Id && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${site.ga4Id}');`}
-            </Script>
-          </>
-        )}
+        {site.ga4Id && <GoogleAnalytics id={site.ga4Id} />}
 
         {/* Auto-sliding Owl Carousel galleries (legacy v1.3.3) */}
         <OwlInit />
