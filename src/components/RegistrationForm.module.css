@@ -19,7 +19,10 @@
   --bad: #b3261e;
   --bad-bg: #fdeceb;
   --radius: 10px;
+  --radius-card: 14px;
   --tap: 48px;
+  /* phone scale: 8 / 12 / 16 / 24; one card inset (16) for legend, body and notes */
+  --inset: 16px;
 
   color: var(--text);
   font-family: Lato, "Helvetica Neue", Arial, sans-serif;
@@ -47,12 +50,12 @@
   margin: 8px 0 24px;
   padding: 20px 24px;
   background: var(--wash);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--radius-card);
 }
 
 .root .introTitle {
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   padding: 0;
   color: var(--ink);
   font-family: "Roboto Condensed", Lato, Arial, sans-serif;
@@ -60,6 +63,16 @@
   font-weight: 700;
   line-height: 1.3;
   text-align: left;
+}
+
+.root .introTitle::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .root .rules {
@@ -148,7 +161,7 @@
   line-height: 1;
 }
 
-.stepNow {
+.root .stepNow {
   color: var(--ink);
 }
 
@@ -159,7 +172,7 @@
   box-shadow: 0 0 0 4px var(--ink-soft);
 }
 
-.stepDone {
+.root .stepDone {
   color: var(--ink);
 }
 
@@ -197,7 +210,7 @@
   margin: 0 0 20px;
   padding: 0;
   border: 1px solid var(--rule-soft);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(23, 53, 131, 0.05);
   overflow: hidden;
@@ -315,7 +328,7 @@
   margin: 0;
   padding: 10px 14px;
   border: 1.5px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background-color: var(--paper);
   box-shadow: none;
   color: var(--text);
@@ -393,7 +406,7 @@
   margin: 0;
   padding: 0 16px 0 12px;
   border: 1.5px solid var(--rule);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--text);
   font-size: 16px;
@@ -587,9 +600,7 @@
 }
 
 .root .fileChosen {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  display: block;
   margin: 8px 0 0;
   padding: 0;
   color: var(--ok);
@@ -597,6 +608,10 @@
   font-weight: 700;
   line-height: 1.35;
   overflow-wrap: anywhere;
+}
+
+.fileChosen > span + span {
+  margin-left: 6px;
 }
 
 .fileSize {
@@ -607,37 +622,23 @@
 
 /* ---------- Undertaking ---------- */
 
+/* One sentence. On wide screens it flows inline with the two inputs in it.
+   On phones every part gets its own full-width line, so left edges line up. */
 .statement {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   font-size: 17px;
-  line-height: 2.4;
+  line-height: 2.6;
+}
+
+.word {
+  margin: 0 4px;
 }
 
 .root .inlineInput {
   display: inline-block;
   width: min(100%, 260px);
-  min-height: 44px;
-  margin: 0 2px;
-  padding: 6px 4px;
-  border: 0;
-  border-bottom: 2px solid var(--ink);
-  border-radius: 0;
-  background: var(--ink-soft);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 17px;
+  margin: 0 4px;
   vertical-align: middle;
-}
-
-.root .inlineInput::placeholder {
-  color: #7d88a6;
-  opacity: 1;
-}
-
-.root .inlineInput:focus {
-  outline: none;
-  background: #fff;
-  box-shadow: 0 2px 0 0 var(--accent);
 }
 
 .root .statement .choices {
@@ -651,17 +652,33 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 8px 32px;
   margin: 0 0 8px;
+}
+
+.root .signoff p {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  min-height: 56px;
+  margin: 0;
+  padding: 0;
   color: var(--muted);
   font-size: 15px;
 }
 
-.root .signoff p {
-  margin: 0;
-  padding: 18px 0 0;
+.signLabel {
+  flex: none;
+}
+
+/* The dots stay in the text but the rule is drawn, so it always fills the row. */
+.signLine {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 1.2em;
+  margin-bottom: 4px;
   overflow: hidden;
+  border-bottom: 2px dotted #9aa4bd;
+  color: transparent;
   white-space: nowrap;
-  color: var(--muted);
-  letter-spacing: normal;
 }
 
 /* ---------- Fee note above Continue For Payment ---------- */
@@ -674,9 +691,8 @@
   width: fit-content;
   margin: 24px 0 0;
   padding: 14px 18px;
-  border: 1px solid var(--rule-soft);
-  border-left: 4px solid var(--accent);
-  border-radius: 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   background: var(--wash);
   font-size: 16px;
   font-weight: 700;
@@ -719,7 +735,7 @@
   margin: 0;
   padding: 0 28px;
   border: 2px solid var(--ink);
-  border-radius: 10px;
+  border-radius: var(--radius);
   background: var(--ink);
   color: #fff;
   font-family: inherit;
@@ -760,8 +776,8 @@
 .root .error {
   margin: 16px 0 0;
   padding: 12px 16px;
-  border-left: 4px solid var(--bad);
-  border-radius: 0 8px 8px 0;
+  border: 1px solid #f1b9b5;
+  border-radius: var(--radius);
   background: var(--bad-bg);
   color: var(--bad);
   font-size: 15px;
@@ -868,11 +884,15 @@
   line-height: 1.6;
   color: inherit;
   text-align: center;
+  text-wrap: pretty;
 }
 
 .root .done strong {
   display: inline-block;
-  padding: 0 8px;
+  padding: 2px 10px;
+  margin: 2px -6px 2px 0;
+  line-height: 1.3;
+  white-space: nowrap;
   border-radius: 6px;
   background: #fff;
   color: var(--ink-deep);
@@ -883,27 +903,13 @@
 
 @media (max-width: 639px) {
   .intro {
-    padding: 16px;
+    margin: 0 0 20px;
+    padding: var(--inset);
   }
 
   .root .registered {
     width: 100%;
     justify-content: center;
-  }
-
-  .stage {
-    margin: 0 -10px;
-    padding: 12px;
-    border-radius: 12px;
-  }
-
-  .root .legend {
-    padding: 16px 16px 12px;
-    font-size: 19px;
-  }
-
-  .body {
-    padding: 18px 16px 20px;
   }
 
   .root .step .stepText {
@@ -916,21 +922,126 @@
     margin: 0 6px;
   }
 
+  /* One card per section, no tinted panel around them. */
+  .stage {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+
+  .root .section {
+    margin-bottom: var(--inset);
+  }
+
+  .root .legend {
+    padding: 14px var(--inset) 12px;
+    font-size: 19px;
+  }
+
+  .body {
+    padding: var(--inset);
+  }
+
+  .grid {
+    gap: 20px;
+  }
+
+  .qrow {
+    padding: 20px 0;
+  }
+
+  /* Choice pills share the row in equal columns. */
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 8px;
+  }
+
+  .root .choice {
+    justify-content: flex-start;
+  }
+
+  /* Documents: the letter sits beside the title, the picker takes the full width. */
+  .doc {
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 20px 0;
+  }
+
+  .docMain {
+    display: contents;
+  }
+
+  .doc .file {
+    grid-column: 1 / -1;
+  }
+
+  .doc .question {
+    align-self: center;
+  }
+
+  /* Undertaking: each part of the sentence on its own full-width line. */
+  .statement {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .word {
+    margin: 0;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .wordText {
+    color: var(--text);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .root .inlineInput {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  .root .statement .choices {
+    display: grid;
+    margin: 0;
+  }
+
+  .signoff {
+    gap: 0;
+    margin: 0;
+  }
+
+  .root .signoff p {
+    min-height: 52px;
+  }
+
+  .root .fee {
+    margin-top: 20px;
+    padding: 14px var(--inset);
+  }
+
+  .actions {
+    margin-top: 20px;
+    padding-top: var(--inset);
+  }
+
   .root .btn {
     width: 100%;
   }
 
   .root .done {
-    padding: 28px 18px 26px;
+    padding: 28px var(--inset) 26px;
   }
 
-  .statement {
-    line-height: 2.1;
-  }
-
-  .root .inlineInput {
-    width: 11.5rem;
-    max-width: 100%;
+  .root .doneTitle {
+    font-size: 28px;
   }
 }
 

@@ -1218,16 +1218,15 @@ export default function RegistrationForm() {
           <SectionBox title="Undertaking">
             <div className={s.body}>
               <p className={s.statement}>
-                I&nbsp;
+                <span className={s.word}>I</span>
                 <input
                   ref={guardianNameRef}
                   name="guardian_name"
                   id="guardian_name"
                   type="text"
                   placeholder="Parent Name"
-                  className={s.inlineInput}
+                  className={`${s.control} ${s.inlineInput}`}
                 />
-                &nbsp;&nbsp;
                 <span className={s.choices}>
                   <Choice
                     name="guardian_type"
@@ -1240,26 +1239,33 @@ export default function RegistrationForm() {
                     onChange={() => guardianAutoFill("Mother")}
                   />
                 </span>
-                &nbsp;of&nbsp;
+                <span className={s.word}>of</span>
                 <input
                   ref={studentNameUnderRef}
                   name="student_name_under"
                   id="student_name_under"
                   type="text"
                   placeholder="Student Name"
-                  className={s.inlineInput}
+                  className={`${s.control} ${s.inlineInput}`}
                 />
-                &nbsp;hereby declare that the information given by me is
-                correct. Admission of child may be cancelled if any
-                information is found to be false.
+                <span className={`${s.word} ${s.wordText}`}>
+                  hereby declare that the information given by me is
+                  correct. Admission of child may be cancelled if any
+                  information is found to be false.
+                </span>
               </p>
               <div className={s.signoff}>
                 <p>
-                  Signature Of Parent &nbsp;
-                  ..............................
+                  <span className={s.signLabel}>Signature Of Parent</span>
+                  <span className={s.signLine} aria-hidden="true">
+                    ..............................
+                  </span>
                 </p>
                 <p>
-                  Date &nbsp; ..............................
+                  <span className={s.signLabel}>Date</span>
+                  <span className={s.signLine} aria-hidden="true">
+                    ..............................
+                  </span>
                 </p>
               </div>
 
