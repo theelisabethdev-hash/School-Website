@@ -1,4 +1,5 @@
 import ContactForm from "@/components/ContactForm";
+import NearbyAreas from "@/components/NearbyAreas";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/contact");
@@ -85,6 +86,7 @@ export default function ContactPage() {
             </div>
             <div className="clearfix"></div>
           </div>
+          <NearbyAreas headingClass="Main_header" />
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1751.026819473637!2d77.20189775794539!3d28.628154449909182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5178d7f5f3%3A0x78e84ed048246160!2sElisabeth+Gauba+School!5e0!3m2!1sen!2sin!4v1517739510402"
             width="100%"

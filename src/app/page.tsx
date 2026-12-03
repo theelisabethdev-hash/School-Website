@@ -3,6 +3,7 @@ import { getBanners, getNews, getGallery, getFaqs, DEFAULT_NEWS } from "@/lib/ap
 import AdmissionPopup from "@/components/AdmissionPopup";
 import HeroCarousel from "@/components/HeroCarousel";
 import FaqSection from "@/components/FaqSection";
+import NearbyAreas from "@/components/NearbyAreas";
 import ContactForm from "@/components/ContactForm";
 
 export const metadata = pageMetadata("/");
@@ -251,6 +252,8 @@ export default async function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(homeFaqs)) }}
         />
         <FaqSection items={homeFaqs} />
+
+        <NearbyAreas headingClass="welcome_header" />
 
         {/* Contact */}
         <div className="contact-w3ls">
