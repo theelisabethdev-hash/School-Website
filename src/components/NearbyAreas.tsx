@@ -4,7 +4,7 @@ import styles from "./NearbyAreas.module.css";
 
 function PlaceList({ places }: { places: NearbyPlace[] }) {
   return (
-    <ul className={styles.list}>
+    <ul className={styles.list} role="list">
       {places.map((p) => (
         <li key={p.name} className={styles.row}>
           <span className={styles.name}>
@@ -25,7 +25,7 @@ export default function NearbyAreas({ headingClass }: { headingClass: string }) 
           <h2 className={headingClass}>Where we are</h2>
         </div>
         <p className={styles.intro}>
-          The Elisabeth Gauba School is a nursery, kindergarten and primary school (Nursery to Class V) in Central Delhi. The campus is on Kali Bari Marg in the President&apos;s Estate area, next to Dr. RML Hospital and a short walk from Gole Market. Connaught Place is under 2 km away.
+          The Elisabeth Gauba School is a nursery, kindergarten and primary school (Nursery to Class V) in Central Delhi. The campus is on Kali Bari Marg near President&apos;s Estate, next to Dr. RML Hospital and a short walk from Gole Market. Connaught Place is under 2 km away.
         </p>
         <h3 className={styles.sub}>Nearby</h3>
         <PlaceList places={nearby.close} />

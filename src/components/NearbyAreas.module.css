@@ -39,7 +39,8 @@
   overflow-wrap: anywhere;
 }
 
-.name a {
+.name a,
+.name a:hover {
   color: #214ab3;
   text-decoration: underline;
 }
