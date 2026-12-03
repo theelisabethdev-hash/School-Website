@@ -109,7 +109,7 @@ export type PageMeta = {
  * pages read their entry from here — do not duplicate metadata in pages.
  */
 export const pages: PageMeta[] = [
-  { slug: "/", source: "index.html", title: "Best Preschool near President's Estate, Delhi — The Elisabeth Gauba School", description: "The Elisabeth Gauba School (Shiv Niketan), a nurturing pre-primary & primary school near President's Estate and Gole Market, New Delhi.", h1: "Welcome to The Elisabeth Gauba School", changefreq: "weekly", priority: 1.0 },
+  { slug: "/", source: "index.html", title: "Best Nursery & Primary School near Connaught Place, Central Delhi — The Elisabeth Gauba School", description: "A nursery, kindergarten and primary school in Central Delhi since 1938, on Kali Bari Marg near Connaught Place, Gole Market and President's Estate.", h1: "Welcome to The Elisabeth Gauba School", changefreq: "weekly", priority: 1.0 },
 
   { slug: "/about-us", source: "AboutUs.html", title: "About The Elisabeth Gauba School", description: "Founded by Mrs. Elisabeth Gauba in 1938, the school (formerly Shiv Niketan) nurtures each child in small, caring groups near Gole Market, Delhi.", h1: "About The Elisabeth Gauba School", changefreq: "monthly", priority: 0.8 },
   { slug: "/school-history", source: "Schoolhistory.html", title: "History of the School", description: "The journey of The Elisabeth Gauba School from a 1938 preparatory school on Hailey Road to today's Shiv Niketan legacy in New Delhi.", h1: "History of the School", changefreq: "yearly", priority: 0.6 },
@@ -153,3 +153,30 @@ export const pages: PageMeta[] = [
 export function getPage(slug: string): PageMeta | undefined {
   return pages.find((p) => p.slug === slug);
 }
+
+export type NearbyPlace = { name: string; distance: string; href?: string };
+
+export const nearby: { close: NearbyPlace[]; further: NearbyPlace[] } = {
+  close: [
+    { name: "Dr. Ram Manohar Lohia (RML) Hospital", distance: "about 300 m" },
+    { name: "Birla Mandir, Mandir Marg", distance: "about 600 m" },
+    { name: "Gole Market", distance: "about 800 m" },
+    { name: "Shivaji Stadium metro station (Airport Express Line)", distance: "about 900 m" },
+    { name: "Patel Chowk metro station (Yellow Line)", distance: "about 1.3 km" },
+    { name: "R K Ashram Marg metro station (Blue Line)", distance: "about 1.4 km" },
+    { name: "Rashtrapati Bhavan", distance: "about 1.6 km" },
+    { name: "Connaught Place", distance: "about 1.8 km" },
+    { name: "Kasturba Gandhi (KG) Marg", distance: "about 1.9 km" },
+    { name: "Hailey Road", distance: "about 2.4 km" },
+    { name: "Barakhamba Road", distance: "about 2.5 km" },
+    { name: "Feroz Shah Road", distance: "about 2.8 km", href: "/best-preschool-feroz-shah-road" },
+  ],
+  further: [
+    { name: "Golf Links", distance: "about 4.6 km" },
+    { name: "Lodhi Road", distance: "about 4.6 km" },
+    { name: "Jor Bagh", distance: "about 4.8 km" },
+    { name: "Nizamuddin East", distance: "about 6.4 km" },
+    { name: "Defence Colony", distance: "about 7 km" },
+    { name: "Lajpat Nagar", distance: "about 7.6 km" },
+  ],
+};
