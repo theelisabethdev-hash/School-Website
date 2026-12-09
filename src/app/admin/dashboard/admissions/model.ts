@@ -178,6 +178,25 @@ export function formatIsoDateTime(s?: string): string {
   return `${formatIsoDate(s)}, ${formatTime(new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]))}`;
 }
 
+/**
+ * The child's age on 31 March of the session's first year ("2027-28" counts at
+ * 31 March 2027), as the printed form asks. Null when either input is unusable
+ * or the child is born after that date.
+ */
+export function ageOnAdmissionDate(studdob?: string, academic?: string): { years: number; months: number; days: number } | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(studdob ?? "");
+  const year = sessionYear(academic ?? "");
+  if (!m || !year) return null;
+  const [by, bm, bd] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const monthLength = new Date(Date.UTC(by, bm, 0)).getUTCDate();
+  if (bm < 1 || bm > 12 || bd < 1 || bd > monthLength) return null;
+  // The reference day is the 31st, so the day count never borrows.
+  const months = (year - by) * 12 + (3 - bm);
+  const days = 31 - bd;
+  if (months < 0) return null;
+  return { years: Math.floor(months / 12), months: months % 12, days };
+}
+
 /* ---------- Other formatters ---------- */
 
 /** Groups 10-digit Indian mobiles as "98100 11009". Anything else is left as typed. */

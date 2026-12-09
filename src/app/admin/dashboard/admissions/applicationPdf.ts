@@ -7,8 +7,8 @@
  * Coordinates are in pixels of a 2x scan of the form, measured from the top
  * left, so each one is halved and flipped into PDF points.
  */
-import { PDFDocument, PDFPage, StandardFonts, rgb } from "pdf-lib";
-import type { Registration } from "./model";
+import { LineCapStyle, PDFDocument, PDFPage, StandardFonts, rgb } from "pdf-lib";
+import { ageOnAdmissionDate, type Registration } from "./model";
 
 const BLACK = rgb(0, 0, 0);
 const A4: [number, number] = [595.28, 841.89];
@@ -68,11 +68,15 @@ export async function buildApplicationPdf(r: Registration): Promise<Uint8Array> 
     out.forEach((line, n) => text(page, lines[n].x, lines[n].y, line, lines[n].maxWidthPx, size));
   };
 
-  /** An X centred on a tick box. */
+  /** A check mark of two strokes centred on a tick box (Helvetica has no tick glyph); fits inside the ~17pt boxes. */
   const tick = (page: PDFPage, x: number, y: number, on: boolean) => {
     if (!on) return;
-    const w = font.widthOfTextAtSize("X", 10);
-    page.drawText("X", { x: x / 2 - w / 2, y: height - y / 2 - 5 + 1, size: 10, font, color: BLACK });
+    const cx = x / 2;
+    const cy = height - y / 2;
+    const stroke = (x1: number, y1: number, x2: number, y2: number) =>
+      page.drawLine({ start: { x: cx + x1, y: cy + y1 }, end: { x: cx + x2, y: cy + y2 }, thickness: 1.2, color: BLACK, lineCap: LineCapStyle.Round });
+    stroke(-3.6, -0.3, -1.2, -3);
+    stroke(-1.2, -3, 3.8, 3.6);
   };
 
   /** One digit centred in a date-of-birth box. */
@@ -100,6 +104,17 @@ export async function buildApplicationPdf(r: Registration): Promise<Uint8Array> 
     digit(p1, 759, 793, 805, 838, y[3]);
   }
   text(p1, 300, 897, r.words_dob, 780);
+  const age = ageOnAdmissionDate(r.studdob, r.academic);
+  if (age) {
+    // Centred on the three blanks of "Age as on 31st March ...".
+    const centred = (x1: number, x2: number, n: number) => {
+      const str = String(n);
+      text(p1, (x1 + x2) / 2 - font.widthOfTextAtSize(str, 9), 1002, str, 100);
+    };
+    centred(195, 315, age.years);
+    centred(383, 517, age.months);
+    centred(605, 725, age.days);
+  }
   tick(p1, 331, 1055, norm(r.sex) === "male");
   tick(p1, 483, 1055, norm(r.sex) === "female");
   text(p1, 335, 1105, r.nationality, 460);
