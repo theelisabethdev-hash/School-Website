@@ -129,6 +129,12 @@ export function currentSession(regs: Registration[]): string {
   return regs.reduce((best, r) => (sessionYear(r.academic) > sessionYear(best) ? r.academic : best), "");
 }
 
+/** Distinct sessions in the data, newest first. */
+export function sessionsOf(regs: Registration[]): string[] {
+  const all = [...new Set(regs.map((r) => r.academic).filter(has))];
+  return all.sort((a, b) => sessionYear(b) - sessionYear(a) || b.localeCompare(a));
+}
+
 /* ---------- Dates ---------- */
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

@@ -261,6 +261,15 @@
   color: var(--muted);
 }
 
+/* Year and Sort stay together, and wrap under the search as one group. */
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-left: auto;
+}
+
 .select {
   height: 40px;
   padding: 0 32px 0 12px;
@@ -788,6 +797,7 @@
 
   .tabs,
   .search,
+  .filters,
   .sort,
   .select {
     width: 100%;

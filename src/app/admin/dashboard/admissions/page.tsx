@@ -19,6 +19,7 @@ import {
   isSortKey,
   matchesRegistration,
   matchesUpload,
+  sessionsOf,
 } from "./model";
 import { registrationRows, uploadRows } from "./exportRows";
 import { Drawer } from "./Drawer";
@@ -82,6 +83,7 @@ function AdmissionsPage() {
   const tab: Tab = params.get("tab") === "uploads" ? "uploads" : "online";
   const urlQuery = params.get("q") ?? "";
   const cls = params.get("class") ?? "";
+  const yearParam = params.get("year") ?? "";
   const openId = params.get("open");
   const sortParam = params.get("sort");
   const sortKey: SortKey = isSortKey(sortParam) && (tab === "online" || SORTS.find((x) => x.key === sortParam)?.compareUpload) ? sortParam : DEFAULT_SORT;
@@ -118,7 +120,13 @@ function AdmissionsPage() {
   const registrations = useMemo<Registration[]>(() => (state.status === "ready" ? state.registrations : []), [state]);
   const uploads = useMemo<FormUpload[]>(() => (state.status === "ready" ? state.uploads : []), [state]);
 
-  const searched = useMemo(() => registrations.filter((r) => matchesRegistration(r, query)), [registrations, query]);
+  const sessions = useMemo(() => sessionsOf(registrations), [registrations]);
+  // A year that is not in the data (a stale link) counts as all years.
+  const year = tab === "online" && sessions.includes(yearParam) ? yearParam : "";
+  const searched = useMemo(
+    () => registrations.filter((r) => (!year || r.academic === year) && matchesRegistration(r, query)),
+    [registrations, year, query],
+  );
   const classCounts = useMemo(() => {
     const keys = [...new Set(registrations.map((r) => r.reg_class))].sort(compareClassKeys);
     return keys.map((key) => ({ key, count: searched.filter((r) => r.reg_class === key).length }));
@@ -154,14 +162,14 @@ function AdmissionsPage() {
     if (id) update({ open: id });
   };
 
-  const setTab = (next: Tab) => update({ tab: next === "uploads" ? "uploads" : null, class: null, open: null });
+  const setTab = (next: Tab) => update({ tab: next === "uploads" ? "uploads" : null, class: null, year: null, open: null });
   const onQuery = (value: string) => {
     setQuery(value);
     update({ q: value.trim() ? value : null });
   };
   const clearAll = () => {
     setQuery("");
-    update({ q: null, class: null });
+    update({ q: null, class: null, year: null });
   };
 
   const [printingId, setPrintingId] = useState<string | null>(null);
@@ -226,8 +234,8 @@ function AdmissionsPage() {
   else if (visible.length === 0)
     content = (
       <Notice
-        title={query.trim() ? `No ${noun} match "${query.trim()}".` : `No ${noun} in ${classLabel(cls)}.`}
-        text="Try a different spelling, a phone number, or another class."
+        title={query.trim() ? `No ${noun} match "${query.trim()}".` : `No ${noun} in ${[year, cls && classLabel(cls)].filter(Boolean).join(", ")}.`}
+        text={online ? "Try a different spelling, a phone number, another class, or another year." : "Try a different spelling or a phone number."}
         action="Clear search and filters"
         onAction={clearAll}
       />
@@ -289,16 +297,31 @@ function AdmissionsPage() {
               </button>
             )}
           </div>
-          <label className={s.sort}>
-            Sort
-            <select className={s.select} value={sortKey} onChange={(e) => update({ sort: e.target.value === DEFAULT_SORT ? null : e.target.value })}>
-              {sorts.map((x) => (
-                <option key={x.key} value={x.key}>
-                  {x.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className={s.filters}>
+            {online && ready && sessions.length > 0 && (
+              <label className={s.sort}>
+                Year
+                <select className={s.select} value={year} onChange={(e) => update({ year: e.target.value || null })}>
+                  <option value="">All years</option>
+                  {sessions.map((x) => (
+                    <option key={x} value={x}>
+                      {x}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label className={s.sort}>
+              Sort
+              <select className={s.select} value={sortKey} onChange={(e) => update({ sort: e.target.value === DEFAULT_SORT ? null : e.target.value })}>
+                {sorts.map((x) => (
+                  <option key={x.key} value={x.key}>
+                    {x.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
         <div className={s.toolbarRow}>
           {online && ready ? (
@@ -322,6 +345,7 @@ function AdmissionsPage() {
       <div className={s.shell} data-print-region="list">
         <h3 className={s.printTitle}>
           {online ? "Online registrations" : "Form uploads"}, {visible.length} of {total}
+          {year ? `, ${year}` : ""}
           {cls ? `, ${classLabel(cls)}` : ""}
           {query.trim() ? `, matching "${query.trim()}"` : ""}
         </h3>
