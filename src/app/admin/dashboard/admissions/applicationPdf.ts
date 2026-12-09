@@ -2,13 +2,14 @@
  * Fills the school's offline registration form (public/templates/empty_form.pdf,
  * the same file parents download) with an online registration, then appends
  * the uploaded documents. Restored from the version that was live until
- * 24 Nov 2026 but was never committed; every coordinate below is unchanged.
+ * 24 Nov 2026 but was never committed. Text coordinates are unchanged; the tick
+ * coordinates are the measured centres of the boxes.
  *
  * Coordinates are in pixels of a 2x scan of the form, measured from the top
  * left, so each one is halved and flipped into PDF points.
  */
-import { PDFDocument, PDFPage, StandardFonts, rgb } from "pdf-lib";
-import type { Registration } from "./model";
+import { LineCapStyle, PDFDocument, PDFPage, StandardFonts, rgb } from "pdf-lib";
+import { ageOnAdmissionDate, type Registration } from "./model";
 
 const BLACK = rgb(0, 0, 0);
 const A4: [number, number] = [595.28, 841.89];
@@ -68,11 +69,15 @@ export async function buildApplicationPdf(r: Registration): Promise<Uint8Array> 
     out.forEach((line, n) => text(page, lines[n].x, lines[n].y, line, lines[n].maxWidthPx, size));
   };
 
-  /** An X centred on a tick box. */
+  /** A check mark of two strokes (Helvetica has no tick glyph), about 8pt wide, drawn around the centre of a ~15pt tick box. */
   const tick = (page: PDFPage, x: number, y: number, on: boolean) => {
     if (!on) return;
-    const w = font.widthOfTextAtSize("X", 10);
-    page.drawText("X", { x: x / 2 - w / 2, y: height - y / 2 - 5 + 1, size: 10, font, color: BLACK });
+    const cx = x / 2;
+    const cy = height - y / 2;
+    const stroke = (x1: number, y1: number, x2: number, y2: number) =>
+      page.drawLine({ start: { x: cx + x1, y: cy + y1 }, end: { x: cx + x2, y: cy + y2 }, thickness: 1.2, color: BLACK, lineCap: LineCapStyle.Round });
+    stroke(-3.6, -0.3, -1.2, -3);
+    stroke(-1.2, -3, 3.8, 3.6);
   };
 
   /** One digit centred in a date-of-birth box. */
@@ -100,14 +105,25 @@ export async function buildApplicationPdf(r: Registration): Promise<Uint8Array> 
     digit(p1, 759, 793, 805, 838, y[3]);
   }
   text(p1, 300, 897, r.words_dob, 780);
-  tick(p1, 331, 1055, norm(r.sex) === "male");
-  tick(p1, 483, 1055, norm(r.sex) === "female");
+  const age = ageOnAdmissionDate(r.studdob, r.academic);
+  if (age) {
+    // Centred on the three blanks of "Age as on 31st March ...".
+    const centred = (x1: number, x2: number, n: number) => {
+      const str = String(n);
+      text(p1, (x1 + x2) / 2 - font.widthOfTextAtSize(str, 9), 1002, str, 100);
+    };
+    centred(195, 315, age.years);
+    centred(383, 517, age.months);
+    centred(605, 725, age.days);
+  }
+  tick(p1, 332, 1054, norm(r.sex) === "male");
+  tick(p1, 488, 1054, norm(r.sex) === "female");
   text(p1, 335, 1105, r.nationality, 460);
   text(p1, 1005, 1105, r.mo_tongue, 170);
-  tick(p1, 456, 1160, r.category === "General");
-  tick(p1, 605, 1160, r.category === "OBC");
-  tick(p1, 731, 1160, r.category === "SC");
-  tick(p1, 835, 1160, r.category === "ST");
+  tick(p1, 456, 1158, r.category === "General");
+  tick(p1, 605, 1157, r.category === "OBC");
+  tick(p1, 732, 1157, r.category === "SC");
+  tick(p1, 837, 1156, r.category === "ST");
   text(p1, 512, 1260, r.adhar_card_no, 570);
   text(p1, 407, 1368, r.father_name, 675);
   text(p1, 298, 1418, r.father_profession, 790);
@@ -146,32 +162,32 @@ export async function buildApplicationPdf(r: Registration): Promise<Uint8Array> 
   wrap(p3, [{ x: 345, y: 250, maxWidthPx: 775 }, { x: 175, y: 306, maxWidthPx: 945 }], r.go_address);
   text(p3, 305, 608, r.g_mobile, 815);
   text(p3, 288, 663, r.g_mail_id, 832);
-  tick(p3, 509, 720, norm(r.single_parent) === "yes");
-  tick(p3, 610, 720, norm(r.single_parent) === "no");
-  tick(p3, 662, 785, norm(r.special_child) === "yes");
-  tick(p3, 784, 785, norm(r.special_child) === "no");
+  tick(p3, 510, 725, norm(r.single_parent) === "yes");
+  tick(p3, 616, 723, norm(r.single_parent) === "no");
+  tick(p3, 666, 787, norm(r.special_child) === "yes");
+  tick(p3, 788, 785, norm(r.special_child) === "no");
   wrap(p3, [{ x: 712, y: 845, maxWidthPx: 410 }, { x: 180, y: 908, maxWidthPx: 945 }], r.special_child_details);
-  tick(p3, 570, 1032, norm(r.sibling) === "yes");
-  tick(p3, 670, 1032, norm(r.sibling) === "no");
+  tick(p3, 565, 1038, norm(r.sibling) === "yes");
+  tick(p3, 670, 1036, norm(r.sibling) === "no");
   text(p3, 295, 1158, r.sibling_name, 600);
   text(p3, 392, 1232, r.sibling_section, 505);
   const lastSchool = [r.last_school_name, r.last_school_address].filter(Boolean).join(", ");
   wrap(p3, [{ x: 712, y: 1273, maxWidthPx: 405 }, { x: 180, y: 1335, maxWidthPx: 945 }], lastSchool);
-  tick(p3, 730, 1405, norm(r.alumni) === "yes");
-  tick(p3, 822, 1405, norm(r.alumni) === "no");
-  tick(p3, 642, 1465, norm(r.sc_transport) === "yes");
-  tick(p3, 741, 1465, norm(r.sc_transport) === "no");
+  tick(p3, 738, 1406, norm(r.alumni) === "yes");
+  tick(p3, 830, 1405, norm(r.alumni) === "no");
+  tick(p3, 646, 1468, norm(r.sc_transport) === "yes");
+  tick(p3, 749, 1467, norm(r.sc_transport) === "no");
 
   // Page 4: medical history and undertaking.
   const p4 = pages[3];
   text(p4, 305, 195, r.blood_group, 385);
   text(p4, 350, 250, r.health, 365);
-  tick(p4, 638, 310, norm(r.illness) === "yes");
-  tick(p4, 740, 310, norm(r.illness) === "no");
-  tick(p4, 639, 422, norm(r.medication) === "yes");
-  tick(p4, 740, 422, norm(r.medication) === "no");
+  tick(p4, 640, 312, norm(r.illness) === "yes");
+  tick(p4, 742, 311, norm(r.illness) === "no");
+  tick(p4, 640, 423, norm(r.medication) === "yes");
+  tick(p4, 742, 423, norm(r.medication) === "no");
   tick(p4, 760, 533, norm(r.allergy) === "yes");
-  tick(p4, 850, 533, norm(r.allergy) === "no");
+  tick(p4, 852, 532, norm(r.allergy) === "no");
   wrap(p4, [{ x: 385, y: 590, maxWidthPx: 715 }, { x: 180, y: 650, maxWidthPx: 945 }], r.allergy_specify);
   text(p4, 130, 1122, r.father_name || r.m_name, 360);
   text(p4, 800, 1122, r.student_name, 295);
