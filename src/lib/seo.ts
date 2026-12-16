@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { site, getPage } from "./site";
 
-/** Viewport and metadata defaults shared by every root layout. */
 export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
