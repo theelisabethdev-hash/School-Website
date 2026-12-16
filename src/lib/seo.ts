@@ -1,5 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { site, getPage } from "./site";
+
+export const rootViewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+export const rootMetadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.name,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  icons: {
+    icon: "/images/school-logo.jpg",
+    shortcut: "/images/school-logo.jpg",
+    apple: "/images/school-logo.jpg",
+  },
+  robots: { index: true, follow: true },
+};
 
 /**
  * Build per-page Metadata (title, description, canonical, Open Graph,

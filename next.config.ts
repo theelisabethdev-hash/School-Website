@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
   // makes Next infer the wrong root.
   turbopack: { root: __dirname },
   poweredByHeader: false,
+  // Lets app/global-not-found.tsx render 404s; needed with more than one root layout.
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       {

@@ -1,33 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { API_BASE } from "@/lib/api";
-import { trackLead } from "@/lib/analytics";
-
-type Status = "idle" | "sending" | "sent" | "error";
+import { useContactForm } from "@/lib/useContactForm";
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setStatus("sending");
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    try {
-      const res = await fetch(`${API_BASE}/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("Request failed");
-      trackLead("contact");
-      setStatus("sent");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-  }
+  const { status, handleSubmit } = useContactForm();
 
   return (
     <fieldset className="LeaveMessage">

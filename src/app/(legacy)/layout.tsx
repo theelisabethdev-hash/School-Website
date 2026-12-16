@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -8,26 +7,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { site } from "@/lib/site";
 import { organizationJsonLd } from "@/lib/seo";
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 5,
-};
-
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s — ${site.name}`,
-  },
-  description: site.description,
-  icons: {
-    icon: "/images/school-logo.jpg",
-    shortcut: "/images/school-logo.jpg",
-    apple: "/images/school-logo.jpg",
-  },
-  robots: { index: true, follow: true },
-};
+export { rootMetadata as metadata, rootViewport as viewport } from "@/lib/seo";
 
 /**
  * The legacy stylesheets, in the exact order the original site loaded them.

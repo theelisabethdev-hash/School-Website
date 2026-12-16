@@ -63,9 +63,9 @@ php_website/                        ← project root (clone this folder)
 │
 ├── src/                            ← Next.js source
 │   ├── app/                        ← App Router pages
-│   │   ├── layout.tsx              ← Root layout (fonts, metadata, JSON-LD, GA4)
-│   │   ├── page.tsx                ← Homepage
-│   │   ├── globals.css             ← Global CSS reset / overrides
+│   │   ├── (site)/                 ← Redesigned pages: homepage, layout, site.css design tokens
+│   │   ├── (legacy)/               ← Every other page, with the Bootstrap layout and globals.css
+│   │   ├── global-not-found.tsx    ← 404 page
 │   │   ├── sitemap.ts              ← Auto-generated sitemap
 │   │   ├── robots.ts               ← robots.txt generator
 │   │   ├── admin/                  ← Admin panel pages
@@ -84,9 +84,8 @@ php_website/                        ← project root (clone this folder)
 │   ├── components/                 ← Reusable React components
 │   │   ├── Header.tsx              ← Site-wide navigation header
 │   │   ├── Footer.tsx              ← Site-wide footer
-│   │   ├── HeroCarousel.tsx        ← Homepage hero banner crossfade
 │   │   ├── OwlInit.tsx             ← Owl Carousel initialiser (galleries)
-│   │   ├── AdmissionPopup.tsx      ← Bottom-right admission popup
+│   │   ├── site/                   ← Design system components for redesigned pages
 │   │   ├── NoticesAccordion.tsx    ← Accordion notice list
 │   │   ├── GalleryBrowser.tsx      ← Gallery page browser
 │   │   ├── ActivitiesBrowser.tsx   ← Activities listing browser
@@ -123,6 +122,27 @@ php_website/                        ← project root (clone this folder)
 ├── eslint.config.mjs               ← ESLint configuration
 ├── package.json                    ← Frontend dependencies & scripts
 └── .gitignore
+
+---
+
+## 🎨 Design system (redesigned pages)
+
+The homepage runs on its own root layout, `src/app/(site)/layout.tsx`, without Bootstrap or jQuery. To redesign another page, move its folder from `(legacy)` to `(site)` and build it from `src/components/site`.
+
+Tokens live in `src/app/(site)/site.css`. The palette is locked: Tailwind's default colours are removed, and ESLint rejects raw colour values in site components. Every colour comes from the original stylesheets.
+
+| Token | Value | Use |
+|---|---|---|
+| `royal` | `#214AB3` | Brand blue: headings, links, hero, footer |
+| `ray` | `#428ADE` | Emblem rays and rules on royal. Too light for text |
+| `amber` | `#FF9900` | The emblem's sun, active and underline markers |
+| `sun` | `#FFB232` | Admission strip and hover fills, with `ink` text |
+| `cream` | `#EBEAC2` | Warm surface |
+| `mist` | `#EFF2FB` | Cool surface |
+| `line` | `#E0E0E0` | Rules and borders on white |
+| `ink` / `slate` | `#212121` / `#545454` | Body and secondary text |
+
+Headings use Alegreya. Text and controls use Alegreya Sans. Both are self-hosted through `next/font`.
 
 ---
 

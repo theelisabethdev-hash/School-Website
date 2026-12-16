@@ -1,0 +1,102 @@
+@import "tailwindcss" source(none);
+@source ".";
+@source "../../components/site";
+
+@theme static {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-royal: #214ab3;
+  --color-ray: #428ade;
+  --color-amber: #ff9900;
+  --color-sun: #ffb232;
+  --color-cream: #ebeac2;
+  --color-mist: #eff2fb;
+  --color-line: #e0e0e0;
+  --color-ink: #212121;
+  --color-slate: #545454;
+
+  --font-*: initial;
+  --font-serif: var(--font-alegreya), Georgia, serif;
+  --font-sans: var(--font-alegreya-sans), "Gill Sans", sans-serif;
+
+  --text-*: initial;
+  --text-small: 1.0625rem;
+  --text-small--line-height: 1.45;
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.6;
+  --text-lede: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --text-lede--line-height: 1.5;
+  --text-title: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  --text-title--line-height: 1.12;
+  --text-display: clamp(2.5rem, 1.65rem + 3.5vw, 4.5rem);
+  --text-display--line-height: 1.04;
+
+  --radius-*: initial;
+  --radius-field: 4px;
+  --radius-photo: 10px;
+
+  --shadow-*: initial;
+  --shadow-raised: 0 18px 40px -18px rgb(33 74 179 / 0.45);
+
+  --animate-*: initial;
+  --animate-sunrise: sunrise 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes sunrise {
+    from {
+      transform: translateY(45%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-variant-numeric: lining-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Safari before 17.4 doesn't inherit custom properties into ::backdrop. */
+  ::backdrop {
+    --color-ink: --theme(--color-ink inline);
+  }
+
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
